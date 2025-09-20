@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Utkarsh Kasangrash - Study Record System</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Smoke Animation Background -->
+    <div class="smoke-background">
+        <div class="smoke"></div>
+        <div class="smoke"></div>
+        <div class="smoke"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-logo">
+                <i class="fas fa-graduation-cap"></i>
+                Utkarsh Kasangrash
+            </h1>
+            <ul class="nav-menu">
+                <li><a href="#dashboard" class="nav-link active"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="#study-records" class="nav-link"><i class="fas fa-book"></i> Study Records</a></li>
+                <li><a href="#timetable" class="nav-link"><i class="fas fa-calendar-alt"></i> Timetable</a></li>
+                <li><a href="#notes" class="nav-link"><i class="fas fa-sticky-note"></i> Notes</a></li>
+                <li><a href="#goals" class="nav-link"><i class="fas fa-bullseye"></i> Goals</a></li>
+                <li><a href="#statistics" class="nav-link"><i class="fas fa-chart-bar"></i> Statistics</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section active">
+            <h2 class="section-title">Dashboard</h2>
+            
+            <!-- Quick Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>Today's Study Time</h3>
+                    <p id="todayStudyTime">0h 0m</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-calendar-week"></i>
+                    <h3>This Week</h3>
+                    <p id="weekStudyTime">0h 0m</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-fire"></i>
+                    <h3>Study Streak</h3>
+                    <p id="studyStreak">0 days</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-tasks"></i>
+                    <h3>Goals Completed</h3>
+                    <p id="goalsCompleted">0/0</p>
+                </div>
+            </div>
+
+            <!-- Quick Add Study Session -->
+            <div class="quick-add-card">
+                <h3>Quick Add Study Session</h3>
+                <form id="quickAddForm">
+                    <div class="form-row">
+                        <input type="text" id="quickSubject" placeholder="Subject" required>
+                        <input type="number" id="quickDuration" placeholder="Duration (minutes)" min="1" required>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Add Session
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="recent-activity-card">
+                <h3>Recent Study Sessions</h3>
+                <div id="recentSessions"></div>
+            </div>
+        </section>
+
+        <!-- Study Records Section -->
+        <section id="study-records" class="section">
+            <h2 class="section-title">Study Records</h2>
+            
+            <!-- Add Study Record Form -->
+            <div class="card">
+                <h3>Add New Study Record</h3>
+                <form id="studyRecordForm">
+                    <div class="form-group">
+                        <label for="subject">Subject:</label>
+                        <input type="text" id="subject" name="subject" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="topic">Topic:</label>
+                        <input type="text" id="topic" name="topic" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="date">Date:</label>
+                        <input type="date" id="date" name="date" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="startTime">Start Time:</label>
+                            <input type="time" id="startTime" name="startTime" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="endTime">End Time:</label>
+                            <input type="time" id="endTime" name="endTime" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="studyType">Study Type:</label>
+                        <select id="studyType" name="studyType">
+                            <option value="theory">Theory</option>
+                            <option value="practice">Practice</option>
+                            <option value="revision">Revision</option>
+                            <option value="assignment">Assignment</option>
+                            <option value="project">Project</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="description">Description/Notes:</label>
+                        <textarea id="description" name="description" rows="3"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Save Record
+                    </button>
+                </form>
+            </div>
+
+            <!-- Study Records List -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>Study History</h3>
+                    <div class="filter-controls">
+                        <select id="filterSubject">
+                            <option value="">All Subjects</option>
+                        </select>
+                        <select id="filterType">
+                            <option value="">All Types</option>
+                            <option value="theory">Theory</option>
+                            <option value="practice">Practice</option>
+                            <option value="revision">Revision</option>
+                            <option value="assignment">Assignment</option>
+                            <option value="project">Project</option>
+                        </select>
+                        <input type="date" id="filterDate" placeholder="Filter by date">
+                    </div>
+                </div>
+                <div id="studyRecordsList"></div>
+            </div>
+        </section>
+
+        <!-- Timetable Section -->
+        <section id="timetable" class="section">
+            <h2 class="section-title">Timetable</h2>
+            
+            <!-- Add Timetable Entry -->
+            <div class="card">
+                <h3>Add Timetable Entry</h3>
+                <form id="timetableForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="ttDay">Day:</label>
+                            <select id="ttDay" required>
+                                <option value="Monday">Monday</option>
+                                <option value="Tuesday">Tuesday</option>
+                                <option value="Wednesday">Wednesday</option>
+                                <option value="Thursday">Thursday</option>
+                                <option value="Friday">Friday</option>
+                                <option value="Saturday">Saturday</option>
+                                <option value="Sunday">Sunday</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="ttSubject">Subject:</label>
+                            <input type="text" id="ttSubject" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="ttStartTime">Start Time:</label>
+                            <input type="time" id="ttStartTime" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="ttEndTime">End Time:</label>
+                            <input type="time" id="ttEndTime" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="ttRoom">Room/Location:</label>
+                        <input type="text" id="ttRoom">
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Add to Timetable
+                    </button>
+                </form>
+            </div>
+
+            <!-- Weekly Timetable View -->
+            <div class="card">
+                <h3>Weekly Schedule</h3>
+                <div id="weeklyTimetable" class="timetable-grid"></div>
+            </div>
+        </section>
+
+        <!-- Notes Section -->
+        <section id="notes" class="section">
+            <h2 class="section-title">Notes</h2>
+            
+            <!-- Add Note -->
+            <div class="card">
+                <h3>Create New Note</h3>
+                <form id="notesForm">
+                    <div class="form-group">
+                        <label for="noteTitle">Title:</label>
+                        <input type="text" id="noteTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="noteSubject">Subject:</label>
+                        <input type="text" id="noteSubject" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="noteCategory">Category:</label>
+                        <select id="noteCategory">
+                            <option value="lecture">Lecture Notes</option>
+                            <option value="summary">Summary</option>
+                            <option value="formula">Formulas</option>
+                            <option value="important">Important Points</option>
+                            <option value="todo">To-Do</option>
+                            <option value="reference">Reference</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="noteContent">Content:</label>
+                        <textarea id="noteContent" rows="10" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="noteTags">Tags (comma separated):</label>
+                        <input type="text" id="noteTags" placeholder="e.g., exam, important, review">
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Save Note
+                    </button>
+                </form>
+            </div>
+
+            <!-- Notes List -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>My Notes</h3>
+                    <div class="search-box">
+                        <input type="text" id="searchNotes" placeholder="Search notes...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                </div>
+                <div id="notesList" class="notes-grid"></div>
+            </div>
+        </section>
+
+        <!-- Goals Section -->
+        <section id="goals" class="section">
+            <h2 class="section-title">Study Goals</h2>
+            
+            <!-- Add Goal -->
+            <div class="card">
+                <h3>Set New Goal</h3>
+                <form id="goalsForm">
+                    <div class="form-group">
+                        <label for="goalTitle">Goal Title:</label>
+                        <input type="text" id="goalTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="goalCategory">Category:</label>
+                        <select id="goalCategory">
+                            <option value="daily">Daily</option>
+                            <option value="weekly">Weekly</option>
+                            <option value="monthly">Monthly</option>
+                            <option value="semester">Semester</option>
+                            <option value="custom">Custom</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="goalTarget">Target:</label>
+                        <input type="text" id="goalTarget" placeholder="e.g., Study 5 hours, Complete 3 chapters" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="goalDeadline">Deadline:</label>
+                        <input type="date" id="goalDeadline" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-flag"></i> Set Goal
+                    </button>
+                </form>
+            </div>
+
+            <!-- Goals List -->
+            <div class="card">
+                <h3>Active Goals</h3>
+                <div id="goalsList"></div>
+            </div>
+        </section>
+
+        <!-- Statistics Section -->
+        <section id="statistics" class="section">
+            <h2 class="section-title">Study Statistics</h2>
+            
+            <!-- Charts Container -->
+            <div class="charts-grid">
+                <div class="card">
+                    <h3>Study Hours by Subject</h3>
+                    <canvas id="subjectChart"></canvas>
+                </div>
+                <div class="card">
+                    <h3>Weekly Study Pattern</h3>
+                    <canvas id="weeklyChart"></canvas>
+                </div>
+                <div class="card">
+                    <h3>Study Type Distribution</h3>
+                    <canvas id="typeChart"></canvas>
+                </div>
+                <div class="card">
+                    <h3>Monthly Progress</h3>
+                    <canvas id="monthlyChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Detailed Statistics -->
+            <div class="card">
+                <h3>Detailed Statistics</h3>
+                <div id="detailedStats" class="stats-table"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Floating Action Button -->
+    <div class="fab-container">
+        <button class="fab" id="fabMain">
+            <i class="fas fa-plus"></i>
+        </button>
+        <div class="fab-menu">
+            <button class="fab-item" data-tooltip="Quick Study Session">
+                <i class="fas fa-clock"></i>
+            </button>
+            <button class="fab-item" data-tooltip="Add Note">
+                <i class="fas fa-sticky-note"></i>
+            </button>
+            <button class="fab-item" data-tooltip="Set Goal">
+                <i class="fas fa-bullseye"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Modal for viewing/editing -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
